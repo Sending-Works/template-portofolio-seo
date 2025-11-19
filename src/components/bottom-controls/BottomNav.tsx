@@ -5,14 +5,15 @@ import { useEffect, useMemo, useRef, useState, useLayoutEffect, useCallback } fr
 import { Icon } from "@iconify/react";
 
 type Item = {
-  label: string;
+  label: string; // label default (≥ sm)
+  labelShort?: string; // label versi pendek (untuk mobile < sm)
   href: string; // e.g. /#home
   icon: string; // iconify name, e.g. "lucide:home"
 };
 
 const items: Item[] = [
   { label: "Home", href: "/#home", icon: "lucide:home" },
-  { label: "About Me", href: "/#about", icon: "lucide:user" },
+  { label: "About Me", labelShort: "About", href: "/#about", icon: "lucide:user" }, // ← label responsif
   { label: "Skills", href: "/#skills", icon: "lucide:sparkles" },
   { label: "Project", href: "/#projects", icon: "lucide:folder" },
   { label: "Contact", href: "/#contact", icon: "lucide:mail" },
@@ -134,7 +135,7 @@ const BottomNav = () => {
     });
   }, [recomputeGlider]);
 
-  // Initial compute dan aktifkan transisi via ref (tanpa setState)
+  // Initial compute dan aktifkan transisi via ref (tanpa setState efek)
   useLayoutEffect(() => {
     scheduleRecompute();
     const id = requestAnimationFrame(() => {
@@ -233,7 +234,14 @@ const BottomNav = () => {
               >
                 <Icon icon={item.icon} className="text-[18px] sm:text-[20px] md:text-[22px]" />
                 <span className="leading-none text-[10px] sm:text-[11px] md:text-xs">
-                  {item.label}
+                  {item.labelShort ? (
+                    <>
+                      <span className="sm:hidden">{item.labelShort}</span>
+                      <span className="hidden sm:inline">{item.label}</span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
                 </span>
               </Link>
             </li>

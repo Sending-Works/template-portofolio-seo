@@ -8,9 +8,17 @@ const Section = ({ id, className, children }: Props) => {
   return (
     <section
       id={id}
-      className={`py-14 sm:py-16 md:py-20 px-4 ${className ?? ""}`}
+      className={[
+        // Tinggi hampir full-screen, sisakan peek + ruang bottom nav
+        "min-h-[calc(100dvh-var(--peek-next,56px)-calc(var(--bottom-nav-size,44px)+3.25rem))]",
+        // Pusatkan vertikal
+        "flex items-center",
+        className ?? "",
+      ].join(" ")}
     >
-      <div className="mx-auto w-full max-w-7xl">{children}</div>
+      <div className="mx-auto w-full max-w-5xl px-4">
+        {children}
+      </div>
     </section>
   );
 };
